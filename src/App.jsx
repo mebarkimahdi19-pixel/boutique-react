@@ -6,17 +6,18 @@ import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import ProductList from './components/ProductList';
 import Section from './components/Section';
-import produits from './data/produits';
+import produits, { categories } from './data/produits';
 import Panier from './components/Panier';
+import CategoryFilter from './components/CategoryFilter';
 
 function App() {
   const [panier, setPanier] = useState([]);
   const [favoris, setFavoris] = useState([]);
 
-  // Filtre par catégorie
-  const [categorie, setCategorie] = useState('Tous');
+    // Filtre par catégorie
+  const [categorie, setCategorie] = useState('tous');
 
-  const produitsFiltres = categorie === 'Tous'
+  const produitsFiltres = categorie === 'tous'
     ? produits
     : produits.filter((p) => p.category === categorie);
 
@@ -46,19 +47,15 @@ function App() {
       <Header count={panier.length} />
 
       <main>
+        <Section titre="Catégories">
+          <CategoryFilter
+            categories={categories}
+            categorieChoisie={categorie}
+            onChoisir={setCategorie}
+          />
+        </Section>
+
         <Section titre="Nos produits">
-
-          {/* Filtre */}
-          <select
-            value={categorie}
-            onChange={(e) => setCategorie(e.target.value)}
-          >
-            <option value="Tous">Toutes les catégories</option>
-            <option value="beauty">Beauty</option>
-            <option value="fragrances">Fragrances</option>
-            <option value="groceries">Groceries</option>
-          </select>
-
           <ProductList
             produits={produitsFiltres}
             onAjouterAuPanier={ajouterAuPanier}
