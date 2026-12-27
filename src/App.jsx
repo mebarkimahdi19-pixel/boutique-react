@@ -7,7 +7,6 @@ import { Footer } from './components/Footer';
 import ProductList from './components/ProductList';
 import Section from './components/Section';
 import produits from './data/produits';
-import { formatPrix } from './utils/format';
 import Panier from './components/Panier';
 
 function App() {
@@ -21,8 +20,12 @@ function App() {
     ? produits
     : produits.filter((p) => p.category === categorie);
 
-  const ajouterAuxFavoris = (produit) => {
-    setFavoris([...favoris, produit]);
+  const basculerFavori = (id) => {
+    if (favoris.includes(id)) {
+      setFavoris(favoris.filter((f) => f !== id));
+    } else {
+      setFavoris([...favoris, id]);
+    }
   };
   const supprimerDuPanier = (id) => {
   setPanier(panier.filter((p) => p.id !== id));
@@ -59,28 +62,13 @@ function App() {
           <ProductList
             produits={produitsFiltres}
             onAjouterAuPanier={ajouterAuPanier}
-            onAjouterAuxFavoris={ajouterAuxFavoris}
+            favoris={favoris}
+            onBasculerFavori={basculerFavori}
           />
         </Section>
 
         <Section titre="Mon panier">
           <Panier articles={panier} onSupprimer={supprimerDuPanier} />
-        </Section>
-
-        <Section titre="Mes favoris">
-          {favoris.length === 0 ? (
-            <p>Aucun favori</p>
-          ) : (
-            <div className="products">
-              {favoris.map((produit, index) => (
-                <div className="product-card" key={index}>
-                  <img src={produit.thumbnail} alt={produit.title} />
-                  <h3>{produit.title}</h3>
-                  <p>{formatPrix(produit.price)}</p>
-                </div>
-              ))}
-            </div>
-          )}
         </Section>
       </main>
 

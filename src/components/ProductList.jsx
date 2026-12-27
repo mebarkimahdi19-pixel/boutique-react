@@ -1,11 +1,6 @@
-
 import ProductCard from './ProductCard';
 
-function ProductList({
-  produits,
-  onAjouterAuPanier,
-  onAjouterAuxFavoris
-}) {
+function ProductList({ produits, onAjouterAuPanier, favoris, onBasculerFavori }) {
   if (produits.length === 0) {
     return <p>Aucun produit</p>;
   }
@@ -21,7 +16,8 @@ function ProductList({
           discountPercentage={produit.discountPercentage}
           stock={produit.stock}
           onAjouterAuPanier={() => onAjouterAuPanier(produit)}
-          onAjouterAuxFavoris={() => onAjouterAuxFavoris(produit)}
+          estFavori={favoris.includes(produit.id)}
+          onBasculerFavori={() => onBasculerFavori(produit.id)}
         />
       ))}
     </div>

@@ -7,33 +7,24 @@ function ProductCard({
   discountPercentage,
   stock,
   onAjouterAuPanier,
-  onAjouterAuxFavoris,
+  estFavori,
+  onBasculerFavori,
 }) {
   return (
     <div className="product-card">
       <img src={image} alt={title} />
-
       <h3>{title}</h3>
-
       <p>{formatPrix(price)}</p>
 
       <div className="badges">
-        {discountPercentage > 10 && (
-          <span className="promo">Promo</span>
-        )}
-
-        {stock < 10 && (
-          <span className="stock">Stock limité</span>
-        )}
+        {discountPercentage > 10 && <span className="promo">Promo</span>}
+        {stock < 10 && <span className="stock">Stock limité</span>}
       </div>
-      
-      <button onClick={onAjouterAuPanier}>
-        Ajouter au panier
-      </button>
 
-      <button onClick={onAjouterAuxFavoris}>
-        ❤️ Ajouter aux favoris
+      <button className="coeur" onClick={onBasculerFavori}>
+        {estFavori ? '♥' : '♡'}
       </button>
+      <button onClick={onAjouterAuPanier}>Ajouter au panier</button>
     </div>
   );
 }

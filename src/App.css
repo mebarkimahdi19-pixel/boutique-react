@@ -100,4 +100,9 @@ main {
   font-size: 12px;
   font-weight: bold;
 }
-
+.product-card .coeur {
+  background: none;
+  border: none;
+  color: #dc2626;
+  font-size: 24px;
+}
