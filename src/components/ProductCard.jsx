@@ -1,4 +1,3 @@
-
 import { formatPrix } from '../utils/format';
 
 function ProductCard({
@@ -8,7 +7,7 @@ function ProductCard({
   discountPercentage,
   stock,
   onAjouterAuPanier,
-  onAjouterAuxFavoris
+  onAjouterAuxFavoris,
 }) {
   return (
     <div className="product-card">
@@ -27,7 +26,7 @@ function ProductCard({
           <span className="stock">Stock limité</span>
         )}
       </div>
-
+      
       <button onClick={onAjouterAuPanier}>
         Ajouter au panier
       </button>

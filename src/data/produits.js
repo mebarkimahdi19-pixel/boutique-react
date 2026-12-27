@@ -1,4 +1,3 @@
-
 const produits = [
   {
     id: 1,
@@ -91,5 +90,6 @@ const produits = [
     thumbnail: "https://cdn.dummyjson.com/product-images/groceries/apple/thumbnail.webp"
   }
 ];
+export const categories = ["beauty", "fragrances", "groceries"];
 
 export default produits;

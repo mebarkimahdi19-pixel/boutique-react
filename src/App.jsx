@@ -8,6 +8,7 @@ import ProductList from './components/ProductList';
 import Section from './components/Section';
 import produits from './data/produits';
 import { formatPrix } from './utils/format';
+import Panier from './components/Panier';
 
 function App() {
   const [panier, setPanier] = useState([]);
@@ -23,10 +24,19 @@ function App() {
   const ajouterAuxFavoris = (produit) => {
     setFavoris([...favoris, produit]);
   };
+  const supprimerDuPanier = (id) => {
+  setPanier(panier.filter((p) => p.id !== id));
+};
 
   const ajouterAuPanier = (produit) => {
-    setPanier([...panier, produit]);
-  };
+  const dejaDansPanier = panier.some((p) => p.id === produit.id);
+
+  if (dejaDansPanier) {
+    return;
+  }
+
+  setPanier([...panier, produit]);
+};
 
   return (
     <>
@@ -54,35 +64,7 @@ function App() {
         </Section>
 
         <Section titre="Mon panier">
-          {panier.length === 0 ? (
-            <p>Votre panier est vide</p>
-          ) : (
-            <div>
-              {panier.map((produit, index) => (
-                <div key={index}>
-                  <h3>{produit.title}</h3>
-                  <p>{formatPrix(produit.price)}</p>
-
-                  <button
-                    onClick={() =>
-                      setPanier(panier.filter((_, i) => i !== index))
-                    }
-                  >
-                    Supprimer
-                  </button>
-                </div>
-              ))}
-
-              <h3>
-                Total : {formatPrix(
-                  panier.reduce(
-                    (total, produit) => total + produit.price,
-                    0
-                  )
-                )}
-              </h3>
-            </div>
-          )}
+          <Panier articles={panier} onSupprimer={supprimerDuPanier} />
         </Section>
 
         <Section titre="Mes favoris">
@@ -103,6 +85,7 @@ function App() {
       </main>
 
       <Footer />
+      
     </>
   );
 }

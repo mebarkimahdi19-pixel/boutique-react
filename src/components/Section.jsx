@@ -1,4 +1,4 @@
-function Section({ titre, children }) {
+const Section = ({ titre, children }) => {
   return (
     <section className="section">
       <h2>{titre}</h2>
