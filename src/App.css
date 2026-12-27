@@ -125,3 +125,12 @@ main {
   background: #2563eb;
   color: white;
 }
+.panier { max-width: 600px; margin: 0 auto; }
+.panier-ligne {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+}
+.panier-total { text-align: right; font-weight: bold; font-size: 20px; }
