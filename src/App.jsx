@@ -11,6 +11,7 @@ import Panier from './components/Panier';
 import CategoryFilter from './components/CategoryFilter';
 import BarreRecherche from './components/BarreRecherche';
 import FormulaireContact from './components/FormulaireContact';
+import FormulaireCommande from './components/FormulaireCommande';
 
 function App() {
   const [panier, setPanier] = useState([]);
@@ -19,6 +20,7 @@ function App() {
   const [categorie, setCategorie] = useState('tous');
 
   const [recherche, setRecherche] = useState('');
+  const [client, setClient] = useState('');
 
   const produitsCategorie = categorie === 'tous' ? produits : produits.filter((p) => p.category === categorie);
 
@@ -39,7 +41,7 @@ function App() {
   setPanier(panier.filter((p) => p.id !== id));
 };
 
-  const ajouterAuPanier = (produit) => {
+ const ajouterAuPanier = (produit) => {
   const dejaDansPanier = panier.some((p) => p.id === produit.id);
 
   if (dejaDansPanier) {
@@ -47,6 +49,12 @@ function App() {
   }
 
   setPanier([...panier, produit]);
+  setClient('');
+};
+
+const confirmerCommande = (nom) => {
+  setClient(nom);
+  setPanier([]);
 };
 
   return (
@@ -73,11 +81,13 @@ function App() {
     </Section>
 
         <Section titre="Mon panier">
-          <Panier articles={panier} onSupprimer={supprimerDuPanier} />
-        </Section>
+       <Panier articles={panier} onSupprimer={supprimerDuPanier} />
+      {panier.length > 0 && <FormulaireCommande onConfirmer={confirmerCommande} />}
+     {client && <p className="succes">Merci {client}, votre commande est enregistrée</p>}
+     </Section>
       
 
-        <Section titre="Contactez-nous">   {/* 👈 jdida */}
+        <Section titre="Contactez-nous">  
           <FormulaireContact />
         </Section>
       
