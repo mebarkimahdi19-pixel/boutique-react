@@ -10,6 +10,7 @@ import produits, { categories } from './data/produits';
 import Panier from './components/Panier';
 import CategoryFilter from './components/CategoryFilter';
 import BarreRecherche from './components/BarreRecherche';
+import FormulaireContact from './components/FormulaireContact';
 
 function App() {
   const [panier, setPanier] = useState([]);
@@ -74,6 +75,12 @@ function App() {
         <Section titre="Mon panier">
           <Panier articles={panier} onSupprimer={supprimerDuPanier} />
         </Section>
+      
+
+        <Section titre="Contactez-nous">   {/* 👈 jdida */}
+          <FormulaireContact />
+        </Section>
+      
       </main>
 
       <Footer />
