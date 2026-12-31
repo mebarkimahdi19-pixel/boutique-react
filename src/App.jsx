@@ -1,4 +1,3 @@
-
 import './App.css';
 import { useState } from 'react';
 
@@ -86,7 +85,6 @@ const confirmerCommande = (nom) => {
      {client && <p className="succes">Merci {client}, votre commande est enregistrée</p>}
      </Section>
       
-
         <Section titre="Contactez-nous">  
           <FormulaireContact />
         </Section>

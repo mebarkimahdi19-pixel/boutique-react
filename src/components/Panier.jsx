@@ -2,7 +2,7 @@ import { formatPrix } from '../utils/format';
 
 function Panier({ articles, onSupprimer }) {
   if (articles.length === 0) {
-    return <p>Votre panier est vide</p>;
+    return <p className="vide">Votre panier est vide</p>;
   }
 
   const total = articles.reduce((somme, article) => somme + article.price, 0);

@@ -139,4 +139,3 @@ main {
 .formulaire input, .formulaire textarea, .formulaire select, .recherche { padding: 8px; }
 .recherche { width: 300px; margin-bottom: 20px; }
 .succes { color: green; }
-.vide { color: #888; }
