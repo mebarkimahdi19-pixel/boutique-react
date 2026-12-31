@@ -9,17 +9,23 @@ import Section from './components/Section';
 import produits, { categories } from './data/produits';
 import Panier from './components/Panier';
 import CategoryFilter from './components/CategoryFilter';
+import BarreRecherche from './components/BarreRecherche';
 
 function App() {
   const [panier, setPanier] = useState([]);
   const [favoris, setFavoris] = useState([]);
 
-    // Filtre par catégorie
   const [categorie, setCategorie] = useState('tous');
 
-  const produitsFiltres = categorie === 'tous'
-    ? produits
-    : produits.filter((p) => p.category === categorie);
+  const [recherche, setRecherche] = useState('');
+
+  const produitsCategorie = categorie === 'tous' ? produits : produits.filter((p) => p.category === categorie);
+
+  
+
+  const produitsFiltres = produitsCategorie.filter((p) =>
+  p.title.toLowerCase().includes(recherche.toLowerCase())
+ );
 
   const basculerFavori = (id) => {
     if (favoris.includes(id)) {
@@ -55,14 +61,15 @@ function App() {
           />
         </Section>
 
-        <Section titre="Nos produits">
-          <ProductList
-            produits={produitsFiltres}
-            onAjouterAuPanier={ajouterAuPanier}
-            favoris={favoris}
-            onBasculerFavori={basculerFavori}
-          />
-        </Section>
+    <Section titre="Nos produits">
+      <BarreRecherche valeur={recherche} onChanger={setRecherche} />
+     <ProductList
+        produits={produitsFiltres}
+        onAjouterAuPanier={ajouterAuPanier}
+        favoris={favoris}
+        onBasculerFavori={basculerFavori}
+      />
+    </Section>
 
         <Section titre="Mon panier">
           <Panier articles={panier} onSupprimer={supprimerDuPanier} />

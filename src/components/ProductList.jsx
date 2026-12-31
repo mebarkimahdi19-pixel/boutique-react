@@ -2,7 +2,7 @@ import ProductCard from './ProductCard';
 
 function ProductList({ produits, onAjouterAuPanier, favoris, onBasculerFavori }) {
   if (produits.length === 0) {
-    return <p>Aucun produit</p>;
+    return <p className="vide">Aucun produit</p>;
   }
 
   return (

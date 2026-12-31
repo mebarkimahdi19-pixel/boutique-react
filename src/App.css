@@ -134,3 +134,4 @@ main {
   border-bottom: 1px solid #ddd;
 }
 .panier-total { text-align: right; font-weight: bold; font-size: 20px; }
+.vide { color: #888; }
