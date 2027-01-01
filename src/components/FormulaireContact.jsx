@@ -16,9 +16,9 @@ function FormulaireContact() {
 
   return (
     <form className="formulaire" onSubmit={envoyer}>
-      <input type="text" placeholder="Nom" value={nom} onChange={(e) => setNom(e.target.value)} />
-      <input type="email" placeholder="E-mail" value={email} onChange={(e) => setEmail(e.target.value)} />
-      <textarea placeholder="Message" value={message} onChange={(e) => setMessage(e.target.value)} />
+      <input required type="text" placeholder="Nom" value={nom} onChange={(e) => setNom(e.target.value)} />
+      <input required type="email" placeholder="E-mail" value={email} onChange={(e) => setEmail(e.target.value)} />
+      <textarea required placeholder="Message" value={message} onChange={(e) => setMessage(e.target.value)} />
       <button type="submit">Envoyer</button>
       {envoye && <p className="succes">Merci, votre message est envoyé</p>}
     </form>

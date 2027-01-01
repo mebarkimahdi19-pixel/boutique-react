@@ -1,7 +1,7 @@
 function Footer() {
   return (
     <footer className="footer" id="Contact">
-      <p>© 2026 Boutique Mme OUADFEL</p>
+      <p>© 2026 Ma Boutique</p>
     </footer>
   );
 }

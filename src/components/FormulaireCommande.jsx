@@ -14,10 +14,10 @@ function FormulaireCommande({ onConfirmer }) {
 
   return (
     <form className="formulaire" onSubmit={envoyer}>
-      <input name="nom" placeholder="Nom" value={form.nom} onChange={modifier} />
-      <input name="adresse" placeholder="Adresse" value={form.adresse} onChange={modifier} />
-      <input name="telephone" placeholder="Téléphone" value={form.telephone} onChange={modifier} />
-      <select name="paiement" value={form.paiement} onChange={modifier}>
+      <input required name="nom" placeholder="Nom" value={form.nom} onChange={modifier} />
+      <input required name="adresse" placeholder="Adresse" value={form.adresse} onChange={modifier} />
+      <input required name="telephone" placeholder="Téléphone" value={form.telephone} onChange={modifier} />
+      <select required name="paiement" value={form.paiement} onChange={modifier}>
         <option value="livraison">Paiement à la livraison</option>
         <option value="carte">Carte bancaire</option>
       </select>
